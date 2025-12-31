@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amo - Scientific Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1 class="brand-title">Amo</h1>
+
+    <div class="main-layout">
+        <div class="side-panel">
+            <h3>แยกตัวประกอบ</h3>
+            <input type="number" id="primeInput" placeholder="ใส่ตัวเลข เช่น 120">
+            <button onclick="checkPrimeFactors()" class="btn-tool">คำนวณ</button>
+            <div id="primeResult" class="result-box">ผลลัพธ์จะปรากฏที่นี่</div>
+        </div>
+
+        <div class="calculator">
+            <div class="display-container">
+                <span class="mode">DEG</span>
+                <input type="text" id="display" readonly value="0">
+            </div>
+            <div class="buttons-grid">
+                <button class="btn op" onclick="press('sqrt(')">√</button>
+                <button class="btn op" onclick="press('**')">xʸ</button>
+                <button class="btn op" onclick="press('(')">(</button>
+                <button class="btn clear" onclick="clearAll()">C</button>
+                
+                <button class="btn op" onclick="press('sin(')">sin</button>
+                <button class="btn op" onclick="press('cos(')">cos</button>
+                <button class="btn op" onclick="press('tan(')">tan</button>
+                <button class="btn op" onclick="press('/')">÷</button>
+                
+                <button class="btn" onclick="press('7')">7</button>
+                <button class="btn" onclick="press('8')">8</button>
+                <button class="btn" onclick="press('9')">9</button>
+                <button class="btn op" onclick="press('*')">×</button>
+                
+                <button class="btn" onclick="press('4')">4</button>
+                <button class="btn" onclick="press('5')">5</button>
+                <button class="btn" onclick="press('6')">6</button>
+                <button class="btn op" onclick="press('-')">-</button>
+                
+                <button class="btn" onclick="press('1')">1</button>
+                <button class="btn" onclick="press('2')">2</button>
+                <button class="btn" onclick="press('3')">3</button>
+                <button class="btn op" onclick="press('+')">+</button>
+                
+                <button class="btn" onclick="press('0')">0</button>
+                <button class="btn" onclick="press('.')">.</button>
+                <button class="btn op" onclick="press(')')">)</button>
+                <button class="btn equal" onclick="calculateResult()">=</button>
+            </div>
+        </div>
+
+        <div class="side-panel">
+            <h3>แปลงฐานเลข</h3>
+            <input type="text" id="baseNumInput" placeholder="ตัวเลขที่ต้องการแปลง">
+            <div class="base-settings">
+                <div class="base-field">
+                    <label>จากฐาน</label>
+                    <input type="number" id="baseFrom" value="10" min="2" max="36">
+                </div>
+                <div class="base-field">
+                    <label>ไปฐาน</label>
+                    <input type="number" id="baseTo" value="2" min="2" max="36">
+                </div>
+            </div>
+            <button onclick="runBaseConvert()" class="btn-tool">เริ่มการแปลง</button>
+            <div id="baseResult" class="result-box">ผลลัพธ์จะปรากฏที่นี่</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
